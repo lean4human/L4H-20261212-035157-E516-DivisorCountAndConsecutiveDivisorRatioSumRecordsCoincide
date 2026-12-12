@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\tau(n)$ be the number of its positive divisors. List them in increasing order as\n\n$$1=d_1<d_2<\\cdots<d_{\\tau(n)}=n.$$",
+      "id": "positive-divisors-and-count",
+      "lean_fragment": "  let divisorCount : ℕ → ℕ := fun n => n.divisors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$g(n)=\\sum_{i=1}^{\\tau(n)-1}\\frac{d_i}{d_{i+1}}.$$",
+      "id": "consecutive-divisor-ratio-sum",
+      "lean_fragment": "  let ratioSum : ℕ → ℚ := fun n =>\n    let divisors := n.divisors\n    Finset.sum divisors (fun d =>\n      Finset.sum divisors (fun e =>\n        let intermediate := divisors.filter (fun c => d < c ∧ c < e)\n        if d < e ∧ intermediate.card = 0 then (d : ℚ) / (e : ℚ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=1$ the divisor list consists of $1$ and the empty sum is zero.",
+      "id": "unit-boundary",
+      "lean_fragment": "        if d < e ∧ intermediate.card = 0 then (d : ℚ) / (e : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\in\\mathbb{Z}_{>0}$, is $n$ a strict record for $\\tau$ if and only if it is a strict record for $g$? In other words, does the following equivalence hold for every such $n$?\n\n$$\n\\begin{aligned}\n&\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies\\tau(m)<\\tau(n)\\bigr)\\\\\n&\\qquad\\Longleftrightarrow\n\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies g(m)<g(n)\\bigr)\n\\end{aligned}\n$$",
+      "id": "strict-record-equivalence",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    ((∀ m : ℕ, 0 < m → m < n → divisorCount m < divisorCount n) ↔\n     (∀ m : ℕ, 0 < m → m < n → ratioSum m < ratioSum n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f3c941dd78044fb3ac3ea385ccac53932682003",
+  "reading": {
+    "en": {
+      "contribution": "The formalization counts positive divisors, sums the ratios of consecutive divisors in increasing order, and asks for equivalence of the two strict record conditions at every positive integer.",
+      "credit": "Paul Erdős and Jean-Louis Nicolas posed the question on printed page 390 of their 1989 paper. They reported agreement through six million and described partial implications using Nicolas’s method for highly composite numbers.",
+      "motivation": "The number of divisors depends on how many divisors there are. The sum of consecutive divisor ratios also depends on their spacing. Erdős and Nicolas ask whether the two functions reach strict records at exactly the same positive integers.",
+      "statement": "For every $n\\in\\mathbb{Z}_{>0}$, is $n$ a strict record for $\\tau$ if and only if it is a strict record for $g$? In other words, does the following equivalence hold for every such $n$?\n\n$$\n\\begin{aligned}\n&\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies\\tau(m)<\\tau(n)\\bigr)\\\\\n&\\qquad\\Longleftrightarrow\n\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies g(m)<g(n)\\bigr)\n\\end{aligned}\n$$",
+      "title": "Do divisor count and the sum of consecutive divisor ratios have the same strict record positions?"
+    },
+    "zh": {
+      "contribution": "形式化统计正约数的个数，按从小到大的顺序对相邻正约数的比值求和，并逐个正整数比较两种严格纪录条件是否等价。",
+      "credit": "保罗·埃尔德什和让－路易·尼古拉在一九八九年的论文印刷第 390 页提出此问。他们报告了六百万以内的一致性，并说明沿用尼古拉研究高度合成数的方法可以得到部分蕴含。",
+      "motivation": "正约数个数衡量有多少个正约数，相邻正约数的比值和还反映它们的间距。原作者询问两种函数是否在完全相同的正整数处创下严格纪录。",
+      "statement": "对每个正整数 $n$，$n$ 是 $\\tau$ 的严格纪录位置当且仅当它是 $g$ 的严格纪录位置吗？也就是说，下列等价关系是否对每个正整数 $n$ 都成立？\n\n$$\n\\begin{aligned}\n&\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies\\tau(m)<\\tau(n)\\bigr)\\\\\n&\\qquad\\Longleftrightarrow\n\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies g(m)<g(n)\\bigr)\n\\end{aligned}\n$$",
+      "title": "约数个数与相邻约数比值和的严格纪录位置是否重合"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035157-E516-DivisorCountAndConsecutiveDivisorRatioSumRecordsCoincide",
+  "review_scope": {
+    "boundary_cases": "At one the positive divisor set contains just one. The ratio sum is zero and both record tests hold because the predecessor domain is empty. From two onward the predecessor domain contains one.",
+    "correspondence": {
+      "conclusion": "For every positive integer, the strict record condition for the divisor count holds if and only if the strict record condition for the sum of consecutive divisor ratios holds.",
+      "correspondence": "The finite divisor set supplies the count and the consecutive pairs. Strictly ordered divisor pairs with no intermediate divisor are exactly the successive terms of the increasing divisor list. The two Lean record predicates use identical predecessor domains.",
+      "definitions": "The end of page 389 introduces the divisor count, the top of page 390 lists the positive divisors and defines the ratio sum, and page 381 defines a champion by strict comparison with every earlier input.",
+      "hypotheses": "The input is a positive integer. Each predecessor considered in either strict record test is itself positive and strictly smaller than the input.",
+      "reviewer": "site-review-TVWOAxLbLGEJIPPFonRUXn3tJj_g2Km9jizXbGd0RUI",
+      "scope": "The target is the unconditional, unbounded record-set question on printed page 390. The computation through six million and the implications described in the preceding paragraph are source context. The next paragraph studies relative differences and the last mathematical paragraph asks for a reciprocal gap bound.",
+      "source_statement": "The paragraph reporting the computation through six million on printed page 390 asks whether the divisor count and the sum of consecutive divisor ratios have identical strict record positions without a cutoff."
+    },
+    "dependencies": "The target imports Mathlib for positive divisors, finite sets, finite sums, natural order, and rational arithmetic. It uses no imported result about coincidence of the two record sets.",
+    "domains": "The positive integers are represented by natural numbers with strict positivity. Divisor counts are natural numbers and the exact consecutive ratios and their finite sums are rational numbers.",
+    "nonvacuity": "At two there is a positive predecessor. The comparisons are between a divisor count of one and two and between a ratio sum of zero and one half, so this case exercises both comparisons.",
+    "preparer": "site-publication-6f3c941dd78044fb3ac3ea385ccac53932682003",
+    "reviewer": "site-review-TVWOAxLbLGEJIPPFonRUXn3tJj_g2Km9jizXbGd0RUI",
+    "source_sha256": "d1b4e661c09abf5947cfef27c461ab90b497674bf78d2199d67f51d65d633de1",
+    "target_digest": "72f60e54c76b9f09bf483f87fd93ad38ee8405fa751f88396740dba687199776"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Jean-Louis Nicolas"
+    ],
+    "locator": "Printed page 390, PDF page 10, the paragraph following Equation Seven that reports agreement through six million and asks about agreement indefinitely. The divisor count is introduced at the end of printed page 389, the ratio sum is defined at the top of page 390, and strict records are defined on page 381.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Nicolas reported agreement through six million. They also described how Nicolas’s method gives the ratio-sum record property for all sufficiently large divisor-count records and the weak divisor-count record property for ratio-sum records.",
+    "revision": "6f3c941dd78044fb3ac3ea385ccac53932682003",
+    "sha256": "d1b4e661c09abf5947cfef27c461ab90b497674bf78d2199d67f51d65d633de1"
+  },
+  "source_digest": "d1b4e661c09abf5947cfef27c461ab90b497674bf78d2199d67f51d65d633de1",
+  "sources": {
+    "README.md": {
+      "sha256": "d1b4e661c09abf5947cfef27c461ab90b497674bf78d2199d67f51d65d633de1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let divisorCount : ℕ → ℕ := fun n => n.divisors.card\n  let ratioSum : ℕ → ℚ := fun n =>\n    let divisors := n.divisors\n    Finset.sum divisors (fun d =>\n      Finset.sum divisors (fun e =>\n        let intermediate := divisors.filter (fun c => d < c ∧ c < e)\n        if d < e ∧ intermediate.card = 0 then (d : ℚ) / (e : ℚ) else 0))\n  ∀ n : ℕ, 0 < n →\n    ((∀ m : ℕ, 0 < m → m < n → divisorCount m < divisorCount n) ↔\n     (∀ m : ℕ, 0 < m → m < n → ratioSum m < ratioSum n))\n",
+    "state": "preparing",
+    "target_digest": "72f60e54c76b9f09bf483f87fd93ad38ee8405fa751f88396740dba687199776"
+  },
+  "target_id": "proposition"
+}

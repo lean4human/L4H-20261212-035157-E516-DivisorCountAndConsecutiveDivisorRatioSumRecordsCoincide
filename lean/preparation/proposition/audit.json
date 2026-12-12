@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For input one, the divisor set is the singleton containing one and its cardinality is one.",
+      "clause": "positive-divisors-and-count",
+      "conclusion": "Taking the cardinality of the finite divisor set gives the number of terms in the increasing list on printed page 390.",
+      "definitions": "The paper’s increasing list is a listing of the same positive divisors whose finite set cardinality defines Lean’s divisor count.",
+      "dependencies": "Mathlib provides the natural divisor finite set and finite set cardinality used in the definition.",
+      "hypotheses": "The input is positive, so its smallest and largest positive divisors are one and the input itself.",
+      "nonvacuity": "Each positive integer has one as a divisor. At two the finite divisor set also contains two.",
+      "quantifiers": "For each positive integer, every positive divisor is represented exactly once in the finite divisor set.",
+      "scope_and_credit": "The divisor-count notation comes from Erdős and Nicolas at the end of printed page 389 and the list starts at the top of page 390.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton divisor set has no strictly increasing divisor pair. Its only candidate contributes zero.",
+      "clause": "consecutive-divisor-ratio-sum",
+      "conclusion": "Each selected pair contributes the smaller divisor divided by the larger divisor. All other pairs contribute zero, giving exactly the stated sum.",
+      "definitions": "Two increasing divisors are successive precisely when the filter of divisors strictly between them is empty. A finite set has cardinality zero exactly when it is empty.",
+      "dependencies": "Finite sums, filtering, cardinality and rational division are the only operations needed for this definition.",
+      "hypotheses": "Both entries come from the positive divisor set. The selected pair is increasing, so its larger divisor is a positive denominator.",
+      "nonvacuity": "At two there is one successive pair. Its smaller entry is one and its larger entry is two, so the ratio is one half.",
+      "quantifiers": "The source runs over every successive pair once. Lean ranges over finite divisor pairs and selects each successive pair in increasing orientation.",
+      "scope_and_credit": "Erdős and Nicolas define the consecutive ratio sum at the top of printed page 390. The neighboring functions there use relative differences and reciprocal gaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite pair sum at one gives zero from the sole equal pair. The positive guards in the record conditions exclude zero.",
+      "clause": "unit-boundary",
+      "conclusion": "The sum is zero. Both strict record conditions hold because there is no smaller positive integer.",
+      "definitions": "The positive divisor list of one has one term and contains no adjacent pair for the ratio sum.",
+      "dependencies": "The boundary uses the singleton divisor set of one and the order of the natural numbers.",
+      "hypotheses": "The input is one and the branch contributing the rational ratio requires the first divisor to be strictly smaller than the second.",
+      "nonvacuity": "The universal target includes one and also all larger positive integers, for which there are earlier positive inputs to check.",
+      "quantifiers": "The boundary holds at the least positive integer, which belongs to the outer universal domain.",
+      "scope_and_credit": "The boundary follows from the increasing divisor list and the strict champion convention introduced by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input one both sides hold by the empty predecessor domain, and at zero the outer positivity guard excludes the input.",
+      "clause": "strict-record-equivalence",
+      "conclusion": "The two strict record predicates are equivalent for each positive input. Pointwise equivalence is equality of their sets of record positions.",
+      "definitions": "A champion for a function is an input at which its value is strictly greater than its value at every earlier positive input.",
+      "dependencies": "The two comparisons use the local divisor count and ratio sum definitions together with natural and rational order.",
+      "hypotheses": "Both comparisons impose positivity and strict precedence on the earlier input. The target imposes no finite upper bound.",
+      "nonvacuity": "For every input greater than one, the tests include the actual predecessor one and require strict inequalities.",
+      "quantifiers": "Every positive integer is tested against every smaller positive integer on each side of the equivalence.",
+      "scope_and_credit": "Erdős and Nicolas posed indefinite coincidence on printed page 390. The preceding method-based implications cover eventual forward inclusion and a weak reverse record condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d4d42f08f36e549cdc0f8b192b4833a8140bf979d62dd79ee825da6292f0ed3a",
+  "repository": "lean4human/L4H-20261212-035157-E516-DivisorCountAndConsecutiveDivisorRatioSumRecordsCoincide",
+  "reviewer_operation": "site-review-TVWOAxLbLGEJIPPFonRUXn3tJj_g2Km9jizXbGd0RUI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the strict champion definition on page 381, the divisor count at the end of page 389, the increasing divisor list and ratio sum at the top of page 390, and the question about indefinite coincidence following Equation Seven. The frozen proposition covers the positive domain, each strict comparison over all earlier positive inputs, both directions, and the unit boundary. The surrounding finite computation, partial implications, and other divisor functions are contextual results and distinct questions.",
+  "source_digest": "d1b4e661c09abf5947cfef27c461ab90b497674bf78d2199d67f51d65d633de1",
+  "target_id": "proposition"
+}
