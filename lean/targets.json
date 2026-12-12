@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035157-E516-DivisorCountAndConsecutiveDivisorRatioSumRecordsCoincide",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\in\\mathbb{Z}_{>0}$, is $n$ a strict record for $\\tau$ if and only if it is a strict record for $g$? In other words, does the following equivalence hold for every such $n$?\n\n$$\n\\begin{aligned}\n&\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies\\tau(m)<\\tau(n)\\bigr)\\\\\n&\\qquad\\Longleftrightarrow\n\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies g(m)<g(n)\\bigr)\n\\end{aligned}\n$$",
+          "title": "Do divisor count and the sum of consecutive divisor ratios have the same strict record positions?",
+          "value": "The question asks whether the number of divisors and a sum sensitive to the ratios of consecutive divisors reach new strict maxima at exactly the same integers."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，$n$ 是 $\\tau$ 的严格纪录位置当且仅当它是 $g$ 的严格纪录位置吗？也就是说，下列等价关系是否对每个正整数 $n$ 都成立？\n\n$$\n\\begin{aligned}\n&\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies\\tau(m)<\\tau(n)\\bigr)\\\\\n&\\qquad\\Longleftrightarrow\n\\bigl(\\forall\\,m\\in\\mathbb{Z}_{>0},\\ m<n\\implies g(m)<g(n)\\bigr)\n\\end{aligned}\n$$",
+          "title": "约数个数与相邻约数比值和的严格纪录位置是否重合",
+          "value": "这个问题比较正约数个数与反映相邻正约数比例的加权和，询问两种函数是否在完全相同的正整数处首次超过各自此前的最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Jean-Louis Nicolas"
+        ],
+        "locator": "Printed page 390, PDF page 10, the paragraph following Equation Seven that reports agreement through six million and asks about agreement indefinitely. The divisor count is introduced at the end of printed page 389, the ratio sum is defined at the top of page 390, and strict records are defined on page 381.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Nicolas reported agreement through six million. They also described how Nicolas’s method gives the ratio-sum record property for all sufficiently large divisor-count records and the weak divisor-count record property for ratio-sum records.",
+        "revision": "6f3c941dd78044fb3ac3ea385ccac53932682003",
+        "sha256": "d1b4e661c09abf5947cfef27c461ab90b497674bf78d2199d67f51d65d633de1"
+      },
+      "state": "preparing",
+      "target_digest": "72f60e54c76b9f09bf483f87fd93ad38ee8405fa751f88396740dba687199776"
+    }
+  }
 }
